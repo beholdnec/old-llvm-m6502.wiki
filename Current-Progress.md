@@ -1,6 +1,6 @@
 llvm-m6502 can compile many LLVM IR modules to an ad-hoc form of 6502 assembly. Binary code isn't generated yet.
 
-For example, this is a function adds two 16-bit integers and returns the result:
+For example, this is a function that adds two 16-bit integers and returns the result:
 
 Input (LLVM IR):
 ```
