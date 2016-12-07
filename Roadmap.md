@@ -35,4 +35,4 @@ The 6502 has a 16-bit address space. Since registers are 8 bits wide, they canno
 
 llvm-m6502 will decide where to allocate variables, taking the usage and type of data into account. Frequently-used variables should be assigned to the zero-page, but be aware that some computers map hardware I/O ports to zero-page addresses leaving fewer bytes available for program use. Note that 16-bit pointers must be placed in the zero-page before they can be dereferenced.
 
-It will be a challenge to design llvm-m6502 to make the most effective use of the addressing modes. Generally, llvm-m6502 should look for addressing patterns of the form (Constant Base) + (Variable Offset in [0-255]).
+llvm-m6502 should try to use addressing modes effectively. Generally, llvm-m6502 should look for addressing patterns of the form (Constant Base) + (Variable Offset in [0-255]). In the worst case scenario, llvm-m6502 will fall back to computing 16-bit addresses manually and generating Indirect Addressing instructions.
