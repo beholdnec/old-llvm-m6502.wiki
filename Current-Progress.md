@@ -1,6 +1,6 @@
-llvm-m6502 can compile many LLVM IR modules to an ad-hoc form of 6502 assembly. Binary code isn't generated yet.
+llvm-m6502 compiles LLVM IR to an ad-hoc form of 6502 assembly. It cannot generate binary code yet.
 
-For example, this is a function that adds two 16-bit integers and returns the result:
+For example, this function adds two 16-bit integers and returns the result:
 
 Input (LLVM IR):
 ```
@@ -15,7 +15,7 @@ Output (ad-hoc 6502 assembly):
 add_16:
 	LD_stack A, [0]+0      # Fetch bytes from the stack
 	LD_stack Y, [1]+0
-	AD0_stack A, [2]+0     # Maps to CLC, ADC with a stack operand
+	AD0_stack A, [2]+0     # Maps to CLC, ADC
 	T_reg X, A
 	T_reg A, Y
 	ADC_stack A, [3]+0
@@ -23,3 +23,5 @@ add_16:
 	ST_stack X, [0]+0
 	RETURN
 ```
+
+LD_stack and ST_stack are imaginary instructions that will be transformed into code to access stack variables. This transformation is not implemented yet. Stack operands have the form `[Object]+Offset` representing a byte within a stack object.
